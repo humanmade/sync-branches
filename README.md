@@ -16,6 +16,10 @@ GitHub Action to sync one branch when another is updated.
 
 **Required** The branch you want to make the pull request to.
 
+### `REQUIRED_LABEL`
+
+**Required** The label your workflow runs on. The action removes it from the pull request, and stops without syncing if it cannot remove it.
+
 ### `NEW_BRANCH_SUFFIX`
 
 Suffix for the new branch.
@@ -53,25 +57,31 @@ Pull request number from generated pull request or the currently open one
 
 ## Example usage
 
+To open a sync pull request to `develop` when someone adds the "Push to Development" label to a pull request:
+
 ```YML
 name: Sync
 on:
-  push:
-    branches:
-      - master
+  pull_request:
+    types:
+      - labeled
 
 jobs:
   sync-branches:
+    if: ${{ github.event.label.name == 'Push to Development' }}
     runs-on: ubuntu-latest
-    name: Syncing branches
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7
       - name: Opening pull request
         id: pull
         uses: humanmade/sync-branches@2.0.0
         with:
-          GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
-          FROM_BRANCH: "master"
-          TO_BRANCH: "develop"
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FROM_BRANCH: ${{ github.head_ref }}
+          TO_BRANCH: develop
+          REQUIRED_LABEL: Push to Development
 ```
+
+Version 2.0.0 runs on Node 24, so a self-hosted runner needs a runner release that supports Node 24.
