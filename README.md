@@ -66,14 +66,10 @@ jobs:
     name: Syncing branches
     steps:
       - name: Checkout
-        uses: actions/checkout@v2
-      - name: Set up Node
-        uses: actions/setup-node@v1
-        with:
-          node-version: 12
+        uses: actions/checkout@v7
       - name: Opening pull request
         id: pull
-        uses: tretuna/sync-branches@1.1.0
+        uses: humanmade/sync-branches@2.0.0
         with:
           GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
           FROM_BRANCH: "master"
