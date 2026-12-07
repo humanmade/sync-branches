@@ -24,11 +24,11 @@
     "test": "eslint index.js && jest"
   },
   "dependencies": {
-    "@actions/core": "^1.2.4",
+    "@actions/core": "^1.11.1",
     "@actions/github": "^2.1.0"
   },
   "devDependencies": {
-    "@zeit/ncc": "^0.22.1",
+    "@vercel/ncc": "^0.45.0",
     "eslint": "^6.3.0",
     "jest": "^25.5.4"
   }
